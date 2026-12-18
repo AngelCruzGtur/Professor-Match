@@ -1,5 +1,7 @@
 # 🎓 ProfessorMatch
 
+Built by [Angel Cruz](https://angelcruzgtur.com) at HackHayward 2026 · [Project page](https://angelcruzgtur.com/project/professormatch/)
+
 > A multi-source professor recommendation system that helps university students make smarter course enrollment decisions.
 
 ---
@@ -13,7 +15,7 @@ Choosing the right professor significantly affects a student's academic performa
 ## 🎬 Demo Workflow
 
 1. Open the app and set your **course filter** (school, department, course code)
-2. Select your **primary objective** — GPA Focused, Balanced, Learning Focused, or Career Focused
+2. Select your **primary objective**: GPA Focused, Balanced, Learning Focused, or Career Focused
 3. Adjust **workload tolerance** and optional preference checkboxes
 4. Click **Generate Recommendations**
 5. Review your **top professor match** with fit score and data confidence
@@ -26,16 +28,15 @@ Choosing the right professor significantly affects a student's academic performa
 ## 🗂️ File Structure
 
 ```
-professor-match/
-├── app.py                              # Streamlit frontend — main demo UI
-├── app_v1_baseline.py                  # Baseline UI snapshot (rollback-safe copy)
-├── professor_recommendation_engine.py  # Core recommendation logic — scoring, fusion, ranking
+Professor-Match/
+├── app.py                              # Streamlit frontend, main demo UI
+├── professor_recommendation_engine.py  # Core recommendation logic: scoring, fusion, ranking
 ├── schemas.py                          # All data schemas (RMP, LinkedIn, unified feature, output)
 ├── requirements.txt                    # Python dependencies
 └── README.md
 ```
 
-**Key design principle:** `app.py` only imports from `professor_recommendation_engine.py` and calls its functions — no recommendation logic lives in the frontend.
+**Key design principle:** `app.py` only imports from `professor_recommendation_engine.py` and calls its functions. No recommendation logic lives in the frontend.
 
 ---
 
@@ -45,7 +46,7 @@ Requires Python 3.10+.
 
 ```bash
 git clone https://github.com/AngelCruzGtur/Professor-Match.git
-cd professor-match
+cd Professor-Match
 
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
@@ -61,13 +62,7 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-The app opens at `http://localhost:8501` and loads mock professor data automatically — no database or API key required.
-
-To run the baseline UI snapshot:
-
-```bash
-streamlit run app_v1_baseline.py
-```
+The app opens at `http://localhost:8501` and loads mock professor data automatically. No database or API key required.
 
 ---
 
@@ -77,7 +72,7 @@ streamlit run app_v1_baseline.py
 
 1. She selects **Career Focused** as her primary objective
 2. Checks **Career-oriented student** and **Open to LinkedIn networking**
-3. ProfessorMatch ranks Prof. Bob Smith #1 — 88% fit score — citing his 12 years of industry experience, startup background, and active LinkedIn profile
+3. ProfessorMatch ranks Prof. Bob Smith #1 (88% fit score), citing his 12 years of industry experience, startup background, and active LinkedIn profile
 4. The networking panel surfaces two connect reasons and links directly to his LinkedIn profile
 5. A controversy warning flags mixed student feedback on workload, helping Maya set expectations before enrolling
 
@@ -85,7 +80,7 @@ streamlit run app_v1_baseline.py
 
 ## 🏗️ How the Recommendation Engine Works
 
-The engine is fully **rule-based and explainable** — no machine learning.
+The engine is fully **rule-based and explainable**, with no machine learning.
 
 | Step | What happens |
 |------|-------------|
@@ -116,13 +111,13 @@ The engine is fully **rule-based and explainable** — no machine learning.
 
 ## 🔮 Future Improvements
 
-- **Live data scraping** — replace mock data with real-time RMP and LinkedIn scraper pipelines
-- **Personalized history** — store past preferences and enrollment outcomes to refine nudge weights over time
-- **Collaborative filtering layer** — incorporate patterns from students with similar academic profiles
-- **Course-level filtering** — match on specific course codes and semesters, not just professor names
-- **Sentiment analysis** — replace keyword heuristics with an NLP model for review text scoring
-- **Grade distribution integration** — use official registrar data to ground-truth the fairness and difficulty signals
-- **Mobile-friendly layout** — adapt the Streamlit UI for smaller screens
+- **Live data scraping**: replace mock data with real-time RMP and LinkedIn scraper pipelines
+- **Personalized history**: store past preferences and enrollment outcomes to refine nudge weights over time
+- **Collaborative filtering layer**: incorporate patterns from students with similar academic profiles
+- **Course-level filtering**: match on specific course codes and semesters, not just professor names
+- **Sentiment analysis**: replace keyword heuristics with an NLP model for review text scoring
+- **Grade distribution integration**: use official registrar data to ground-truth the fairness and difficulty signals
+- **Mobile-friendly layout**: adapt the Streamlit UI for smaller screens
 
 ---
 
@@ -132,7 +127,7 @@ The engine is fully **rule-based and explainable** — no machine learning.
 |-------|-----------|
 | Frontend | Streamlit 1.32 |
 | Data manipulation | Pandas 2.2 |
-| Recommendation logic | Plain Python — rule-based weighted scoring |
+| Recommendation logic | Plain Python, rule-based weighted scoring |
 | Data schemas | Python typed dicts (no ORM) |
 | Language | Python 3.12 |
 | Dependency management | pip + virtualenv |
@@ -144,3 +139,9 @@ No external ML frameworks, no database, no API keys required to run the demo.
 ## 📄 License
 
 Built for academic and portfolio purposes.
+
+## Author
+
+Made by **Angel Cruz**, computer science student at San José State University and software team member on Spartan Racing (SJSU Formula SAE).
+
+[Portfolio](https://angelcruzgtur.com) · [LinkedIn](https://www.linkedin.com/in/angel-cruz-gtur/) · [GitHub](https://github.com/AngelCruzGtur)
